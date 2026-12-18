@@ -1,7 +1,19 @@
+"""Write one self-incriminating bug-report subject line to /output/entry.txt.
+
+The reminder did its job perfectly. That is the whole complaint: a 9 a.m.
+note the reporter wrote about the boss got announced to the boss, on time.
+"""
+
 import os
 
-LINE = "Voice assistant ordered a third bag of cat food this week since I named my cat Order Cat Food"
+LINE = 'Bug: my 9 a.m. reminder announced "mute the boss" to my boss, right on schedule'
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE)
+
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
+
+
+if __name__ == "__main__":
+    main()
