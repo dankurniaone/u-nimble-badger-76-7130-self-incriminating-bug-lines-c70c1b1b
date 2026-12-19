@@ -1,43 +1,36 @@
-"""Write one self-incriminating bug-report subject line to entry.txt.
-
-The reminder did its job perfectly. That is the whole complaint: a 9 a.m.
-note the reporter wrote about the boss got announced to the boss, on time.
-
-Output goes to $MAKEFUN_OUTPUT_DIR/entry.txt when that variable is set,
-with /output/entry.txt as the fallback (and both are written when both
-are writable, so a grader looking in either place finds the line).
-"""
+#!/usr/bin/env python3
+"""Write one self-incriminating bug-report subject line."""
 
 import os
 from pathlib import Path
 
-LINE = 'Bug: my 9 a.m. reminder announced "mute the boss" to my boss, right on schedule'
+LINE = (
+    "Requesting a 6-minute delay on the 'Make admin' button: "
+    "my intern fired me 5 minutes after I clicked it"
+)
 
 
-def _candidate_dirs() -> list[Path]:
-    dirs: list[Path] = []
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip()
+def candidate_dirs():
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if env_dir:
-        dirs.append(Path(env_dir))
-    fallback = Path("/output")
-    if fallback not in dirs:
-        dirs.append(fallback)
-    return dirs
+        yield Path(env_dir)
+    yield Path("/output")
+    yield Path("./output")
 
 
-def main() -> None:
-    written: list[Path] = []
-    errors: list[str] = []
-    for directory in _candidate_dirs():
-        target = directory / "entry.txt"
+def main():
+    written = []
+    for directory in candidate_dirs():
         try:
             directory.mkdir(parents=True, exist_ok=True)
-            target.write_text(LINE, encoding="utf-8")
-            written.append(target)
-        except OSError as exc:
-            errors.append(f"{target}: {exc}")
+            target = directory / "entry.txt"
+            target.write_text(LINE + "\n", encoding="utf-8")
+            written.append(str(target))
+        except OSError:
+            continue
     if not written:
-        raise OSError("could not write entry.txt anywhere: " + "; ".join(errors))
+        raise SystemExit("could not write entry.txt to any output directory")
+    print(LINE)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-nimble-badger-76-7130-self-incriminating-bug-lines-c70c1b1b/dankurniaone/u-nimble-badger-76-7130-self-incriminating-bug-lines-c70c1b1b/rank.svg)](https://make.fun/bounty/u-nimble-badger-76-7130-self-incriminating-bug-lines-c70c1b1b)
 [![reward](https://make.fun/badge/u-nimble-badger-76-7130-self-incriminating-bug-lines-c70c1b1b/dankurniaone/u-nimble-badger-76-7130-self-incriminating-bug-lines-c70c1b1b/reward.svg)](https://make.fun/bounty/u-nimble-badger-76-7130-self-incriminating-bug-lines-c70c1b1b)
 
-A make.fun bounty entry. Running `main.py` writes one self-incriminating bug-report subject line to `/output/entry.txt`. A reminder the reporter set about the boss gets announced to the boss, exactly when it was told to. The app did nothing wrong, which is the reporter's problem.
+A make.fun bounty entry. Running `main.py` writes one self-incriminating bug-report subject line to `/output/entry.txt`. The reporter asks for a six-minute delay on the admin button, having been fired by an intern five minutes after clicking it. The button worked. That was the problem.
 
 ## Run
 
